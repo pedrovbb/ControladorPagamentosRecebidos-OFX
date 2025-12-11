@@ -1,0 +1,42 @@
+server:
+  servlet:
+    context-path: /controlador-pagamentos
+
+spring:
+  application:
+    name: ControladorPagamentos
+  main:
+    allow-circular-references: true #nao consegui resolver a dependencia circular entre AccountService , TransactionService e os mappers
+
+  datasource:
+    url: ${db_url}
+    username: ${db_username}
+    password: ${db_password}
+    hikari:
+      # Tempo máximo de espera para que uma conexão seja estabelecida.
+      connection-timeout: 30000 # 30 segundos
+      # Se a inicialização falhar, a aplicação não será iniciada.
+      initialization-fail-timeout: 5
+      # Tempo máximo que uma conexão pode ficar ociosa antes de ser fechada.
+      idle-timeout: 600000
+      connection-test-query: SELECT 1
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        connection:
+          url: ${spring.datasource.url}
+          username: ${spring.datasource.username}
+          password: ${spring.datasource.password}
+          driver_class: ${spring.datasource.driver-class-name}
+    open-in-view: false
+# Diretório monitorado para importação de OFX
+app:
+  import:
+    dir-ofx: D:\Desenvolvimento\ofxFiles
+    file-clients: D:\Downloads\ClientsData.xlsx
